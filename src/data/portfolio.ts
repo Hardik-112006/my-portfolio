@@ -1,0 +1,603 @@
+/**
+ * Central portfolio data — built from Hardik Talwar's resume (RESUME.pdf) and verified profile details.
+ * Every fact on the site comes from this file.
+ */
+
+export type Palette = { from: string; via: string; to: string; accent: string };
+
+export const profile = {
+  fullName: 'Hardik Talwar',
+  displayName: 'Hardik Talwar',
+  firstName: 'HARDIK TALWAR',
+  seriesTag: 'SOFTWARE DEVELOPER',
+  /** Fictional studio card shown at the very start of the opening sequence. */
+  originalLabel: 'A TALWAR ORIGINAL',
+  role: 'Software Developer | Full Stack Developer',
+  heroTagline: 'Engineering Ideas Into Real-World Applications.',
+  aboutQuote: 'I build scalable applications, solve real-world problems, and turn ideas into working products.',
+  tagline: ['Full Stack Developer', 'Problem Solver', 'Open Source Contributor'],
+  intro:
+    'I am a third-year B.Tech student at Babu Banarasi Das University with a CGPA of 8.02/10. I build and deploy full-stack web applications using Next.js, React, TypeScript, Node.js, Express.js, Django REST Framework, and PostgreSQL.',
+  summaryParagraphs: [
+    'I am a third-year B.Tech student at Babu Banarasi Das University with a CGPA of 8.02/10.',
+    'I build and deploy full-stack web applications using Next.js, React, TypeScript, Node.js, Express.js, Django REST Framework, and PostgreSQL.',
+    'I have developed two major full-stack projects featuring RESTful APIs, OAuth 2.0, RBAC, and LLM integration.',
+    'I am also an open-source contributor through Elite Coders Winter of Code 2026, with strong foundations in Data Structures and Algorithms and Object-Oriented Programming.',
+    'My focus is on building scalable applications, solving real-world problems, and continuously improving my software engineering skills.',
+  ],
+  location: 'Lucknow, Uttar Pradesh, India',
+  email: 'hardiktalwar2006@gmail.com',
+  phone: '+91 7706859594',
+  links: {
+    linkedin: '',
+    github: 'https://github.com/Hardik-112006',
+  },
+  resumePdf: '/assets/Hardik_Talwar_Resume.pdf',
+  portrait: {
+    src: '/assets/portrait-720.webp',
+    srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
+    alt: 'Portrait of Hardik Talwar',
+  },
+  interests: ['Full-Stack Architecture', 'Open Source', 'LLM Integration', 'System Design'],
+  coursework: [
+    'Data Structures & Algorithms',
+    'Object-Oriented Programming',
+    'Database Management Systems',
+    'Operating Systems',
+    'Computer Networks',
+  ],
+};
+
+export const education = [
+  {
+    school: 'Babu Banarasi Das University',
+    place: 'Lucknow, Uttar Pradesh',
+    degree: 'Bachelor of Technology (B.Tech)',
+    period: '2024 – 2028',
+    score: 'CGPA: 8.02/10',
+  },
+  {
+    school: 'Christ Church College',
+    place: 'Lucknow, Uttar Pradesh',
+    degree: 'Senior Secondary (Class X & XII)',
+    period: '2024',
+    score: 'Percentage: 90%',
+  },
+];
+
+export const experience = [
+  {
+    company: 'Elite Coders Winter of Code (EWOC 2026)',
+    role: 'Open Source Contributor',
+    place: 'Remote',
+    period: 'January 2026 – March 2026',
+    points: [
+      'Submitted 10+ pull requests across open-source repositories during the 3-month program.',
+      'Contributed bug fixes, new features, and technical documentation.',
+      'Collaborated with project maintainers using Git and GitHub workflows.',
+      'Participated in issue triage, feature branching, and peer code reviews.',
+    ],
+  },
+  {
+    company: 'TechNeekX',
+    role: 'Managing Director',
+    place: 'Lucknow, India',
+    period: 'April 2026 – Present',
+    points: [
+      'Leading a technology community of 100+ student developers and builders.',
+      'Organized 5+ hackathons and technical events engaging 500+ participants.',
+      'Driving technical collaboration, peer mentorship, and hands-on community growth.',
+    ],
+  },
+];
+
+export type Metric = { value: string; label: string };
+
+export type Project = {
+  id: string;
+  title: string;
+  shortTitle: string;
+  year: string;
+  genre: string;
+  logline: string;
+  stack: string[];
+  build: string[];
+  features: string[];
+  metrics: Metric[];
+  github?: string;
+  liveDemo?: string;
+  palette: Palette;
+  motif: 'shield' | 'flow' | 'tenants';
+};
+
+export const projects: Project[] = [
+  {
+    id: 'techneekx',
+    title: 'TechNeekX – Community Reporting & Task Management System',
+    shortTitle: 'TechNeekX',
+    year: '2026',
+    genre: 'Full Stack Web Application',
+    logline:
+      'A full-stack community reporting and task management platform designed to streamline hierarchical task allocation, submission, review, and performance tracking.',
+    stack: ['TypeScript', 'React.js', 'Tailwind CSS', 'Python', 'Django REST Framework', 'PostgreSQL'],
+    build: [
+      'Developed a full-stack task management platform using React, TypeScript, Tailwind CSS, and Django REST Framework to streamline hierarchical task allocation, submission, and review workflows.',
+      'Implemented Role-Based Access Control (RBAC) with dedicated dashboards for Officials, Core Team Leads, and Members.',
+      'Designed RESTful APIs and PostgreSQL database models for task deadlines, progress tracking, evidence submission, approval/correction workflows, activity history, and leaderboard-based scoring.',
+    ],
+    features: [
+      'Hierarchical task allocation',
+      'Role-Based Access Control (RBAC)',
+      'Separate dashboards for Officials, Core Team Leads, and Members',
+      'RESTful APIs & PostgreSQL database integration',
+      'Task deadlines and progress tracking',
+      'Evidence submission and review',
+      'Approval and correction workflows',
+      'Activity history & leaderboard-based scoring',
+    ],
+    metrics: [
+      { value: '3', label: 'RBAC dashboard roles' },
+      { value: '100+', label: 'community members' },
+      { value: 'DRF', label: 'RESTful API backend' },
+      { value: 'PostgreSQL', label: 'relational database' },
+      { value: 'Live', label: 'leaderboard scoring' },
+    ],
+    github: 'https://github.com/Hardik-112006/TECHNEEKX-REPORTING-SYSTEM',
+    palette: { from: '#0c1118', via: '#1b2636', to: '#07090d', accent: '#60a5fa' },
+    motif: 'tenants',
+  },
+  {
+    id: 'doctorqueue',
+    title: 'DoctorQueue – Doctor Appointment & Queue Management System',
+    shortTitle: 'DoctorQueue',
+    year: '2026',
+    genre: 'Full Stack Web Application',
+    logline:
+      'A doctor appointment and queue management platform that simplifies appointment booking, digital token generation, and real-time patient queue tracking.',
+    stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JavaScript', 'HTML5', 'CSS3'],
+    build: [
+      'Built online appointment booking with digital token generation, real-time queue position updates, and estimated waiting times.',
+      'Implemented role-based access control for four user roles (Patient, Doctor, Receptionist, Admin) across scheduling, walk-in queue management, consultation tracking, live updates, and prescription management.',
+      'Designed 15+ REST API endpoints using Django REST Framework and PostgreSQL to power role-specific dashboards and workflows.',
+    ],
+    features: [
+      'Online appointment booking & digital token generation',
+      'Real-time queue tracking & estimated waiting times',
+      'Four user roles: Patient, Doctor, Receptionist, Admin',
+      'Doctor scheduling & walk-in queue management',
+      'Consultation tracking & prescription management',
+      '15+ REST API endpoints',
+    ],
+    metrics: [
+      { value: '15+', label: 'REST API endpoints' },
+      { value: '4', label: 'user roles (RBAC)' },
+      { value: '5', label: 'hospital workflows' },
+      { value: 'Real-time', label: 'queue & wait tracking' },
+      { value: 'Render', label: 'live deployment' },
+    ],
+    liveDemo: 'https://doctor-appointment-and-queue-management.onrender.com/',
+    github: 'https://github.com/Hardik-112006/DOCTOR-APPOINTMENT-AND-QUEUE-MANAGEMENT',
+    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
+    motif: 'flow',
+  },
+];
+
+export type Achievement = {
+  id: string;
+  title: string;
+  org: string;
+  detail: string;
+  laurel: string;
+  link?: string;
+};
+
+export const achievements: Achievement[] = [
+  {
+    id: 'tech-quest',
+    title: '1st Position',
+    org: 'Tech-Quest 2026 · Allahabad University',
+    detail: 'Ranked 1st among 5,000+ participants (Top 0.02%).',
+    laurel: 'Top 0.02%',
+  },
+  {
+    id: 'unstop-daily',
+    title: '22nd Rank',
+    org: 'Unstop Daily Series 2026',
+    detail: 'Secured 22nd rank in the Management & Tech Series.',
+    laurel: 'National Rank',
+  },
+  {
+    id: 'codeslayer',
+    title: 'Top 50 Finalist',
+    org: 'CodeSlayer 2K26 · NIT Delhi',
+    detail: 'Selected among Top 50 Finalists in the national hackathon.',
+    laurel: 'Hackathon Finalist',
+  },
+  {
+    id: 'shaastra',
+    title: 'Reverse Coding X',
+    org: 'Shaastra 2026 · IIT Madras',
+    detail: 'Participated in Reverse Coding X at IIT Madras.',
+    laurel: 'IIT Madras',
+  },
+  {
+    id: 'tata-crucible',
+    title: 'Campus Competitor',
+    org: 'Tata Crucible Campus 2025',
+    detail: 'Competed in the Tata Crucible Campus Quiz 2025.',
+    laurel: 'Tata Crucible',
+  },
+  {
+    id: 'virtual-programs',
+    title: '4 Programs Completed',
+    org: 'Deloitte • AWS • TCS • J.P. Morgan',
+    detail: 'Completed four industry Virtual Experience Programs.',
+    laurel: 'Industry Exposure',
+  },
+];
+
+export type Certification = { issuer: string; name: string; link?: string };
+
+export const certifications: Certification[] = [
+  { issuer: 'Deloitte', name: 'Virtual Experience Program' },
+  { issuer: 'AWS', name: 'Virtual Experience Program' },
+  { issuer: 'TCS', name: 'Virtual Experience Program' },
+  { issuer: 'J.P. Morgan', name: 'Virtual Experience Program' },
+  { issuer: 'EWOC 2026', name: 'Open Source Contributor (10+ PRs)' },
+  { issuer: 'TechNeekX', name: 'Managing Director — 100+ Member Community' },
+];
+
+export type Skill = { name: string; mono: string; note?: string };
+export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
+
+export const skillCategories: SkillCategory[] = [
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    subtitle: 'Systems, backend & web languages',
+    skills: [
+      { name: 'Java', mono: 'Jv' },
+      { name: 'C++', mono: 'C+' },
+      { name: 'C', mono: 'C' },
+      { name: 'Python', mono: 'Py' },
+      { name: 'JavaScript (ES6+)', mono: 'Js' },
+      { name: 'TypeScript', mono: 'Ts' },
+      { name: 'SQL', mono: 'Sq' },
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    subtitle: 'Modern React & responsive UI',
+    skills: [
+      { name: 'Next.js (App Router)', mono: 'Nx' },
+      { name: 'React.js', mono: 'Re' },
+      { name: 'Tailwind CSS', mono: 'Tw' },
+      { name: 'HTML5', mono: 'H5' },
+      { name: 'CSS3', mono: 'C3' },
+      { name: 'Responsive Web Design', mono: 'Rw' },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend',
+    subtitle: 'APIs, auth & server frameworks',
+    skills: [
+      { name: 'Node.js', mono: 'No' },
+      { name: 'Express.js', mono: 'Ex' },
+      { name: 'Django', mono: 'Dj' },
+      { name: 'Django REST Framework', mono: 'Dr' },
+      { name: 'RESTful APIs', mono: 'Ap' },
+      { name: 'OAuth 2.0', mono: 'Oa' },
+    ],
+  },
+  {
+    id: 'databases-ai',
+    title: 'Databases & AI',
+    subtitle: 'Data modeling & LLM integration',
+    skills: [
+      { name: 'PostgreSQL', mono: 'Pg' },
+      { name: 'MySQL', mono: 'My' },
+      { name: 'Database Design', mono: 'Dd' },
+      { name: 'JSON', mono: 'Js' },
+      { name: 'LLM API Integration', mono: 'Ai' },
+      { name: 'Groq SDK', mono: 'Gq' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Developer Tools',
+    subtitle: 'Version control, deployment & design',
+    skills: [
+      { name: 'Git', mono: 'Gt' },
+      { name: 'GitHub', mono: 'Gh' },
+      { name: 'Netlify', mono: 'Nl' },
+      { name: 'Render', mono: 'Rd' },
+      { name: 'VS Code', mono: 'Vs' },
+      { name: 'Google Colab', mono: 'Gc' },
+      { name: 'Figma', mono: 'Fg' },
+      { name: 'v0', mono: 'v0' },
+      { name: 'Antigravity', mono: 'Ag' },
+      { name: 'Stitch', mono: 'St' },
+    ],
+  },
+  {
+    id: 'coursework',
+    title: 'CS Fundamentals',
+    subtitle: 'Core academic coursework',
+    skills: [
+      { name: 'Data Structures & Algorithms', mono: 'Ds' },
+      { name: 'Object-Oriented Programming', mono: 'Oo' },
+      { name: 'DBMS', mono: 'Db' },
+      { name: 'Operating Systems', mono: 'Os' },
+      { name: 'Computer Networks', mono: 'Cn' },
+    ],
+  },
+];
+
+/**
+ * Factual cross-references shown when a skill card is hovered/tapped.
+ */
+export const skillEvidence: Record<string, string[]> = {
+  Python: ['TechNeekX', 'DoctorQueue'],
+  TypeScript: ['TechNeekX'],
+  'React.js': ['TechNeekX'],
+  'Tailwind CSS': ['TechNeekX'],
+  'Django REST Framework': ['TechNeekX', 'DoctorQueue'],
+  Django: ['DoctorQueue'],
+  PostgreSQL: ['TechNeekX', 'DoctorQueue'],
+  'JavaScript (ES6+)': ['DoctorQueue'],
+  HTML5: ['DoctorQueue'],
+  CSS3: ['DoctorQueue'],
+  'RESTful APIs': ['TechNeekX', 'DoctorQueue (15+ endpoints)'],
+  Git: ['EWOC 2026 (10+ PRs)'],
+  GitHub: ['EWOC 2026', 'TechNeekX', 'DoctorQueue'],
+  Render: ['DoctorQueue Live Deployment'],
+};
+
+export type Episode = {
+  code: string;
+  title: string;
+  description: string;
+  tags: string[];
+  runtime: string;
+  palette: Palette;
+};
+
+export type Season = {
+  number: number;
+  title: string;
+  period: string;
+  synopsis: string;
+  episodes: Episode[];
+};
+
+const crimson: Palette = { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' };
+const amber: Palette = { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' };
+const ocean: Palette = { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' };
+const violet: Palette = { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' };
+const jade: Palette = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' };
+
+export const seasons: Season[] = [
+  {
+    number: 1,
+    title: 'Academic Foundation',
+    period: '2024',
+    synopsis: 'Completed Senior Secondary (Class X & XII) at Christ Church College with 90%, building strong analytical roots.',
+    episodes: [
+      {
+        code: 'S01 E01',
+        title: 'Christ Church College',
+        description: 'Senior Secondary (Class X & XII) — graduated with 90% in 2024.',
+        tags: ['90%', 'Senior Secondary'],
+        runtime: '2024',
+        palette: amber,
+      },
+    ],
+  },
+  {
+    number: 2,
+    title: 'B.Tech & Engineering Core',
+    period: '2024 – 2028',
+    synopsis: 'Third-year B.Tech student at Babu Banarasi Das University (CGPA: 8.02/10) mastering CS fundamentals and full-stack development.',
+    episodes: [
+      {
+        code: 'S02 E01',
+        title: 'Babu Banarasi Das University',
+        description: 'Bachelor of Technology (B.Tech) with a CGPA of 8.02/10.',
+        tags: ['B.Tech', 'CGPA 8.02/10'],
+        runtime: '2024 – 2028',
+        palette: violet,
+      },
+      {
+        code: 'S02 E02',
+        title: 'Core Coursework',
+        description: 'Data Structures & Algorithms, OOP, DBMS, Operating Systems, and Computer Networks.',
+        tags: ['DSA', 'OOP', 'DBMS', 'OS', 'CN'],
+        runtime: 'CS Core',
+        palette: ocean,
+      },
+    ],
+  },
+  {
+    number: 3,
+    title: 'Open Source & Experience',
+    period: 'Jan 2026 – Mar 2026',
+    synopsis: 'Open Source Contributor at Elite Coders Winter of Code (EWOC 2026), shipping production PRs and collaborating with maintainers.',
+    episodes: [
+      {
+        code: 'S03 E01',
+        title: 'EWOC 2026 Contributor',
+        description: 'Submitted 10+ pull requests covering bug fixes, features, and documentation across open-source repositories.',
+        tags: ['10+ PRs', 'Open Source', 'Git & GitHub'],
+        runtime: 'Jan – Mar 2026',
+        palette: jade,
+      },
+      {
+        code: 'S03 E02',
+        title: 'Maintainer Collaboration',
+        description: 'Worked with Git/GitHub workflows, issue triage, branching strategies, and peer code reviews.',
+        tags: ['Issue Triage', 'Code Reviews'],
+        runtime: 'EWOC 2026',
+        palette: ocean,
+      },
+    ],
+  },
+  {
+    number: 4,
+    title: 'Full-Stack Productions',
+    period: '2026',
+    synopsis: 'Designed, built, and deployed major full-stack applications with RBAC, RESTful APIs, OAuth 2.0, and PostgreSQL.',
+    episodes: [
+      {
+        code: 'S04 E01',
+        title: 'TechNeekX Platform',
+        description: 'Community reporting & task management system with hierarchical task allocation, RBAC dashboards, and leaderboard scoring.',
+        tags: ['React', 'TypeScript', 'DRF', 'PostgreSQL'],
+        runtime: 'Full Stack',
+        palette: crimson,
+      },
+      {
+        code: 'S04 E02',
+        title: 'DoctorQueue Live',
+        description: 'Doctor appointment & real-time queue management system with 4 RBAC roles, digital tokens, and 15+ REST endpoints deployed on Render.',
+        tags: ['Django', 'DRF', 'PostgreSQL', 'Render'],
+        runtime: 'Live Demo',
+        palette: ocean,
+      },
+    ],
+  },
+  {
+    number: 5,
+    title: 'Leadership & Recognition',
+    period: '2025 – Present',
+    synopsis: 'Leading TechNeekX as Managing Director and competing at national hackathons and tech events.',
+    episodes: [
+      {
+        code: 'S05 E01',
+        title: 'Managing Director — TechNeekX',
+        description: 'Leading a 100+ member tech community and organizing 5+ hackathons & technical events engaging 500+ participants.',
+        tags: ['Leadership', '100+ Members', '500+ Participants'],
+        runtime: 'Apr 2026 – Present',
+        palette: crimson,
+      },
+      {
+        code: 'S05 E02',
+        title: 'National Competitions',
+        description: '1st of 5,000+ at Tech-Quest 2026 (Allahabad University), Rank 22 in Unstop Daily Series 2026, Top 50 Finalist at CodeSlayer 2K26 (NIT Delhi).',
+        tags: ['Top 0.02%', 'NIT Delhi', 'IIT Madras'],
+        runtime: 'Achievements',
+        palette: amber,
+      },
+    ],
+  },
+];
+
+export type TopPick = { label: string; title: string; detail: string; palette: Palette };
+
+export const topPicks: TopPick[] = [
+  { label: 'National Rank #1', title: 'Tech-Quest 2026', detail: '1st among 5,000+ participants • Top 0.02%', palette: crimson },
+  { label: 'Full Stack Original', title: 'TechNeekX', detail: 'RBAC • React • TypeScript • DRF • PostgreSQL', palette: amber },
+  { label: 'Live Production', title: 'DoctorQueue', detail: '15+ REST APIs • 4 Roles • Live on Render', palette: ocean },
+  { label: 'Open Source', title: 'EWOC 2026', detail: '10+ Pull Requests • Jan – Mar 2026', palette: jade },
+  { label: 'Leadership', title: 'Managing Director', detail: '100+ members • 5+ events • 500+ participants', palette: crimson },
+  { label: 'National Hackathon', title: 'CodeSlayer 2K26', detail: 'Top 50 Finalist • NIT Delhi', palette: violet },
+  { label: 'Leaderboard', title: 'Unstop Series', detail: '22nd Rank in Management & Tech Series', palette: amber },
+  { label: 'Competition', title: 'Shaastra 2026', detail: 'Reverse Coding X • IIT Madras', palette: ocean },
+  { label: 'Industry Programs', title: '4 Virtual Labs', detail: 'Deloitte • AWS • TCS • J.P. Morgan', palette: jade },
+  { label: 'Academics', title: 'B.Tech 8.02 CGPA', detail: 'Babu Banarasi Das University • 2024–2028', palette: violet },
+];
+
+/** Slides for the "▶ Play Intro" cinematic sequence. */
+export type IntroSlide = { kicker: string; title: string; lines: string[]; chips?: string[] };
+
+export const introSlides: IntroSlide[] = [
+  {
+    kicker: 'Identity',
+    title: 'Hardik Talwar',
+    lines: ['Software Developer | Full Stack Developer', 'Lucknow, Uttar Pradesh, India'],
+    chips: ['Next.js', 'React', 'TypeScript', 'Django', 'PostgreSQL'],
+  },
+  {
+    kicker: 'Education',
+    title: 'B.Tech · 8.02 CGPA',
+    lines: ['Babu Banarasi Das University (2024–2028)', 'Christ Church College — 90% (2024)'],
+    chips: ['DSA', 'OOP', 'DBMS', 'OS', 'CN'],
+  },
+  {
+    kicker: 'Open Source',
+    title: 'EWOC 2026',
+    lines: ['Open Source Contributor · Jan 2026 – Mar 2026', 'Submitted 10+ pull requests · Issue triage & code reviews'],
+  },
+  {
+    kicker: 'Projects',
+    title: 'Two Flagship Builds',
+    lines: [
+      'TechNeekX — Hierarchical Task & Community Reporting (RBAC)',
+      'DoctorQueue — Real-time Appointment & Queue System (15+ APIs)',
+    ],
+  },
+  {
+    kicker: 'Leadership',
+    title: 'TechNeekX Director',
+    lines: ['Managing Director · April 2026 – Present', '100+ member community · 5+ events · 500+ participants'],
+  },
+  {
+    kicker: 'Recognition',
+    title: 'Top 0.02% Winner',
+    lines: [
+      '1st of 5,000+ at Tech-Quest 2026 (Allahabad University)',
+      'Rank 22 Unstop Daily Series · Top 50 CodeSlayer 2K26 (NIT Delhi)',
+    ],
+  },
+];
+
+export type ProfileId = 'hardik' | 'recruiter' | 'developer' | 'creative';
+export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
+
+export const viewerProfiles: {
+  id: ProfileId;
+  name: string;
+  blurb: string;
+  color: string;
+  order: SectionId[];
+}[] = [
+  {
+    id: 'hardik',
+    name: 'Hardik',
+    blurb: 'The full series, in order',
+    color: '#e5132b',
+    order: ['about', 'originals', 'journey', 'skills', 'moments', 'picks', 'story'],
+  },
+  {
+    id: 'recruiter',
+    name: 'Recruiter',
+    blurb: 'Resume, achievements & skills first',
+    color: '#4cc9ff',
+    order: ['story', 'moments', 'skills', 'originals', 'about', 'journey', 'picks'],
+  },
+  {
+    id: 'developer',
+    name: 'Developer',
+    blurb: 'Projects, stack & GitHub first',
+    color: '#46e3a8',
+    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
+  },
+  {
+    id: 'creative',
+    name: 'Leader',
+    blurb: 'Journey, community & highlights first',
+    color: '#ffb547',
+    order: ['journey', 'picks', 'originals', 'moments', 'about', 'skills', 'story'],
+  },
+];
+
+export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
+  about: { nav: 'About', card: 'About Me', meta: 'Summary • Education & Leadership', palette: violet },
+  journey: { nav: 'Experience', card: 'Journey & Experience', meta: `${seasons.length} Seasons • EWOC & Leadership`, palette: amber },
+  originals: { nav: 'Projects', card: 'Featured Projects', meta: `${projects.length} Full-Stack Builds • 2026`, palette: crimson },
+  picks: { nav: 'Highlights', card: 'Top Highlights', meta: 'Top 10 milestones', palette: jade },
+  skills: { nav: 'Skills', card: 'Technical Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
+  moments: { nav: 'Achievements', card: 'Achievements & Programs', meta: `${achievements.length} Honors • 4 Virtual Labs`, palette: crimson },
+  story: { nav: 'Resume', card: 'Resume & Credentials', meta: 'View & download PDF', palette: violet },
+};
