@@ -5,6 +5,17 @@
 
 export type Palette = { from: string; via: string; to: string; accent: string };
 
+/** Single source of truth for resume and flagship project links across all four profiles. */
+export const RESUME_CONFIG = {
+  url: '/assets/Hardik_Talwar_Resume.pdf',
+  downloadName: 'Hardik_Talwar_Resume.pdf',
+} as const;
+
+export const RECEIPTMIND_LINKS = {
+  liveDemo: 'https://receiptmind-eu57.onrender.com/',
+  github: 'https://github.com/Hardik-112006/RECEIPTMIND.git',
+} as const;
+
 export const profile = {
   fullName: 'Hardik Talwar',
   displayName: 'Hardik Talwar',
@@ -33,7 +44,8 @@ export const profile = {
     github: 'https://github.com/Hardik-112006',
     leetcode: 'https://leetcode.com/u/hardik112006/',
   },
-  resumePdf: '/assets/Hardik_Talwar_Resume.pdf',
+  resumePdf: RESUME_CONFIG.url,
+  resumeDownloadName: RESUME_CONFIG.downloadName,
   portrait: {
     src: '/assets/portrait-720.webp',
     srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
@@ -141,8 +153,8 @@ export const projects: Project[] = [
       { value: 'JWT + CI', label: 'GitHub Actions' },
       { value: 'Render', label: 'live deployment' },
     ],
-    liveDemo: 'https://receiptmind-eu57.onrender.com/',
-    github: 'https://github.com/Hardik-112006/RECEIPTMIND.git',
+    liveDemo: RECEIPTMIND_LINKS.liveDemo,
+    github: RECEIPTMIND_LINKS.github,
     palette: { from: '#061712', via: '#0f4434', to: '#050a08', accent: '#34d399' },
     motif: 'ai',
   },
@@ -525,8 +537,8 @@ export const seasons: Season[] = [
         tags: ['TypeScript', 'React', 'Node.js', 'Express.js', 'PostgreSQL', 'Gemma 4', 'JWT', 'PayPal APIs'],
         runtime: 'Full Stack',
         palette: jade,
-        liveDemo: 'https://receiptmind-eu57.onrender.com/',
-        github: 'https://github.com/Hardik-112006/RECEIPTMIND.git',
+        liveDemo: RECEIPTMIND_LINKS.liveDemo,
+        github: RECEIPTMIND_LINKS.github,
       },
     ],
   },
@@ -642,7 +654,7 @@ export const viewerProfiles: ViewerProfile[] = [
     name: 'General Visitor',
     blurb: 'Overview, highlights & flagship builds',
     color: '#e5132b',
-    order: ['about', 'picks', 'originals', 'journey', 'moments', 'skills', 'story'],
+    order: ['about', 'originals', 'picks', 'skills', 'moments', 'journey', 'story'],
     projectOrder: ['receiptmind', 'doctorqueue', 'techneekx'],
     defaultSeasonIndex: 4,
     heroBadge: 'GENERAL OVERVIEW · HIGHLIGHTS & BUILDS',
@@ -659,7 +671,7 @@ export const viewerProfiles: ViewerProfile[] = [
     name: 'Recruiter',
     blurb: 'Resume, experience, skills & education first',
     color: '#4cc9ff',
-    order: ['story', 'skills', 'moments', 'journey', 'originals', 'about', 'picks'],
+    order: ['story', 'journey', 'skills', 'moments', 'originals', 'about', 'picks'],
     projectOrder: ['receiptmind', 'techneekx', 'doctorqueue'],
     defaultSeasonIndex: 2,
     heroBadge: 'RECRUITER BRIEF · B.TECH CSE · 8.02 CGPA',
@@ -677,7 +689,7 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: 'GitHub repos, architecture, stack & OSS first',
     color: '#46e3a8',
     order: ['originals', 'skills', 'journey', 'about', 'moments', 'picks', 'story'],
-    projectOrder: ['techneekx', 'receiptmind', 'doctorqueue'],
+    projectOrder: ['receiptmind', 'techneekx', 'doctorqueue'],
     defaultSeasonIndex: 2,
     heroBadge: 'DEVELOPER MODE · ARCHITECTURE & SOURCE',
     heroFocus: 'RESTful APIs, 7-agent LLM orchestration (Gemma 4), RBAC with DRF & pytest, JWT + GitHub Actions CI, and 10+ merged EWOC 2026 PRs.',
@@ -685,7 +697,7 @@ export const viewerProfiles: ViewerProfile[] = [
     projectsHeading: {
       kicker: 'Source & Architecture · GitHub',
       title: 'ENGINEERING BUILDS',
-      description: 'Deep-dive into backend architecture, RBAC models, multi-agent orchestration, pytest suites, and open-source GitHub repositories.',
+      description: 'Deep-dive into ReceiptMind’s 7-agent orchestrator, RBAC models, REST APIs, pytest suites, and open-source GitHub repositories.',
     },
   },
   {
@@ -693,8 +705,8 @@ export const viewerProfiles: ViewerProfile[] = [
     name: 'Client',
     blurb: 'Live demos, solutions & outcomes first',
     color: '#ffb547',
-    order: ['originals', 'about', 'picks', 'skills', 'moments', 'journey', 'story'],
-    projectOrder: ['doctorqueue', 'receiptmind', 'techneekx'],
+    order: ['originals', 'about', 'skills', 'picks', 'moments', 'journey', 'story'],
+    projectOrder: ['receiptmind', 'doctorqueue', 'techneekx'],
     defaultSeasonIndex: 3,
     heroBadge: 'CLIENT VIEW · LIVE DEPLOYED SOLUTIONS',
     heroFocus: 'End-to-end web platforms shipped to production — from 98%-accurate AI receipt & budget automation to real-time healthcare queue management.',
@@ -702,7 +714,7 @@ export const viewerProfiles: ViewerProfile[] = [
     projectsHeading: {
       kicker: 'Live Deployments · Real-World Outcomes',
       title: 'DEPLOYED SOLUTIONS',
-      description: 'Production-ready web applications solving real operational problems — live on Render with AI automation, payments, and role-based dashboards.',
+      description: 'Production-ready web applications solving real operational problems — live on Render with AI automation, PayPal workflows, and role-based dashboards.',
     },
   },
 ];

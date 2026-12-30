@@ -179,7 +179,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           <Magnetic>
             <a
               href={profile.resumePdf}
-              download="Hardik_Talwar_Resume.pdf"
+              download={profile.resumeDownloadName}
               data-cursor="link"
               className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-7"
             >
