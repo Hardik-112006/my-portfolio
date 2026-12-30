@@ -94,6 +94,7 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
               className="flex items-center gap-2 rounded-md p-1"
             >
               <ProfileAvatar id={profileId} size="sm" />
+              <span className="hidden text-xs font-medium text-mist sm:inline">{current.name}</span>
               <motion.span animate={{ rotate: menu ? 180 : 0 }} className="text-[10px] text-mist">
                 ▼
               </motion.span>

@@ -30,7 +30,7 @@ const STORAGE_KEY = 'hardik-series-profile';
 
 function readStoredProfile(): ProfileId | null {
   try {
-    const v = sessionStorage.getItem(STORAGE_KEY);
+    const v = localStorage.getItem(STORAGE_KEY) ?? sessionStorage.getItem(STORAGE_KEY);
     return viewerProfiles.some((p) => p.id === v) ? (v as ProfileId) : null;
   } catch {
     return null;
@@ -48,7 +48,7 @@ export default function App() {
 function Series() {
   const stored = readStoredProfile();
   const [stage, setStage] = useState<Stage>(stored ? 'home' : 'opening');
-  const [profileId, setProfileId] = useState<ProfileId>(stored ?? 'hardik');
+  const [profileId, setProfileId] = useState<ProfileId>(stored ?? 'visitor');
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -67,6 +67,7 @@ function Series() {
     (id: ProfileId) => {
       setProfileId(id);
       try {
+        localStorage.setItem(STORAGE_KEY, id);
         sessionStorage.setItem(STORAGE_KEY, id);
       } catch {
         /* storage unavailable — profile simply won't persist */
@@ -95,8 +96,8 @@ function Series() {
 
   const sections: Record<SectionId, ReactNode> = {
     about: <About />,
-    journey: <Seasons />,
-    originals: <Originals onOpen={setProject} />,
+    journey: <Seasons profileId={profileId} />,
+    originals: <Originals onOpen={setProject} profileId={profileId} />,
     picks: <TopPicks />,
     skills: <Skills />,
     moments: <Achievements />,

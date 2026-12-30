@@ -9,30 +9,31 @@ export const profile = {
   fullName: 'Hardik Talwar',
   displayName: 'Hardik Talwar',
   firstName: 'HARDIK TALWAR',
-  seriesTag: 'SOFTWARE DEVELOPER',
+  seriesTag: 'SOFTWARE ENGINEER',
   /** Fictional studio card shown at the very start of the opening sequence. */
   originalLabel: 'A TALWAR ORIGINAL',
-  role: 'Software Developer | Full Stack Developer',
+  role: 'Software Engineer Intern Candidate | Full Stack & Python Full Stack',
   heroTagline: 'Engineering Ideas Into Real-World Applications.',
   aboutQuote: 'I build scalable applications, solve real-world problems, and turn ideas into working products.',
-  tagline: ['Full Stack Developer', 'Problem Solver', 'Open Source Contributor'],
+  tagline: ['Full Stack Developer', 'Python Full Stack', 'Open Source Contributor'],
   intro:
-    'I am a third-year B.Tech student at Babu Banarasi Das University with a CGPA of 8.02/10. I build and deploy full-stack web applications using Next.js, React, TypeScript, Node.js, Express.js, Django REST Framework, and PostgreSQL.',
+    'Third-year B.Tech CSE student at Babu Banarasi Das University (CGPA: 8.02/10). I build and deploy full-stack applications using React, TypeScript, Django REST Framework, Node.js, Express.js, and PostgreSQL, covering REST API design, RBAC, and multimodal LLM integration.',
   summaryParagraphs: [
-    'I am a third-year B.Tech student at Babu Banarasi Das University with a CGPA of 8.02/10.',
-    'I build and deploy full-stack web applications using Next.js, React, TypeScript, Node.js, Express.js, Django REST Framework, and PostgreSQL.',
-    'I have developed two major full-stack projects featuring RESTful APIs, OAuth 2.0, RBAC, and LLM integration.',
-    'I am also an open-source contributor through Elite Coders Winter of Code 2026, with strong foundations in Data Structures and Algorithms and Object-Oriented Programming.',
-    'My focus is on building scalable applications, solving real-world problems, and continuously improving my software engineering skills.',
+    'I am a third-year B.Tech Computer Science and Engineering student at Babu Banarasi Das University with a CGPA of 8.02/10.',
+    'I build and deploy full-stack web applications using React, Next.js, TypeScript, Node.js, Express.js, Django REST Framework, and PostgreSQL.',
+    'My recent builds include ReceiptMind (7-agent AI budget management with Gemma 4, JWT, and PayPal APIs) and TechNeekX (RBAC community reporting with DRF and pytest).',
+    'I am an open-source contributor through Elite Coders Winter of Code (EWOC 2026) with 10+ merged PRs, about 150 DSA problems solved, and strong foundations in OOP.',
+    'As Managing Director of TechNeekX, I lead a 3,000+ member tech community behind 5+ hackathons and technical events.',
   ],
   location: 'Lucknow, Uttar Pradesh, India',
   email: 'hardiktalwar2006@gmail.com',
   phone: '+91 7706859594',
   links: {
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/hardik-talwar-66b362335',
     github: 'https://github.com/Hardik-112006',
+    leetcode: 'https://leetcode.com/u/hardik112006/',
   },
-  resumePdf: '/assets/Hardik_Talwar_Resume_Updated.pdf',
+  resumePdf: '/assets/Hardik_Talwar_Resume.pdf',
   portrait: {
     src: '/assets/portrait-720.webp',
     srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
@@ -52,7 +53,7 @@ export const education = [
   {
     school: 'Babu Banarasi Das University',
     place: 'Lucknow, Uttar Pradesh',
-    degree: 'Bachelor of Technology (B.Tech)',
+    degree: 'B.Tech, Computer Science and Engineering',
     period: '2024 – 2028',
     score: 'CGPA: 8.02/10',
   },
@@ -84,8 +85,7 @@ export const experience = [
     place: 'Lucknow, India',
     period: 'April 2026 – Present',
     points: [
-      'Leading a technology community of 100+ student developers and builders.',
-      'Organized 5+ hackathons and technical events engaging 500+ participants.',
+      'Leading a 3,000+ member tech community behind 5+ hackathons and technical events engaging 500+ participants.',
       'Driving technical collaboration, peer mentorship, and hands-on community growth.',
     ],
   },
@@ -113,35 +113,36 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'receiptmind',
-    title: 'ReceiptMind – AI-Powered Expense Tracking Platform',
+    title: 'ReceiptMind – AI-Powered Budget Management Platform',
     shortTitle: 'ReceiptMind',
     year: '2026',
     genre: 'AI & Full Stack Web Application',
     logline:
-      'ReceiptMind is an AI-powered receipt scanning and expense tracking platform that automates financial data extraction and spending analysis using a 7-agent AI architecture.',
-    stack: ['TypeScript', 'React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Gemma 4 (OpenRouter)', 'Vercel'],
+      'AI-powered budget management and receipt scanning platform featuring a 7-agent AI orchestrator, multimodal Gemma 4 extraction, PayPal workflows, and JWT-secured PostgreSQL analytics.',
+    stack: ['TypeScript', 'React', 'Node.js', 'Express.js', 'PostgreSQL', 'Gemma 4 (OpenRouter)', 'JWT', 'PayPal APIs', 'GitHub Actions', 'Vercel'],
     build: [
-      'Developed an AI-powered receipt scanning application to automate expense tracking by extracting merchant details, transaction amounts, dates, taxes, and expense categories from receipt images using a 7-agent AI architecture.',
-      'Integrated multimodal AI (Gemma 4 via OpenRouter) with a Node.js and Express.js backend to transform receipt images into structured financial data, streamlining expense processing and reducing manual data entry.',
-      'Implemented PostgreSQL-based expense management and an interactive dashboard to organize receipt history, analyze spending patterns, categorize transactions, and visualize expense summaries.',
+      'Engineered a 7-agent AI architecture with an orchestrator coordinating expense extraction, cross-context insights, budget reallocation, emergency contribution planning, PayPal payment workflows, and audit verification.',
+      'Integrated multimodal Gemma 4 through OpenRouter into a Node.js/Express.js backend, extracting merchant, amount, date, tax, and category data from receipt images and reducing manual entry.',
+      'Implemented PostgreSQL-backed expense management with AI-assisted categorization, budget tracking, financial insights, and a spending dashboard, achieving 98% field-level extraction accuracy on a 20-receipt test set in 4–5 seconds.',
+      'Secured backend access with JWT authentication and automated workflows with GitHub Actions.',
     ],
     features: [
-      'AI-powered receipt scanning and data extraction',
-      'Automatically extracts merchant details, transaction amounts, dates, taxes, and expense categories',
-      '7-agent AI architecture for intelligent receipt processing',
-      'Multimodal AI integration using Gemma 4 through OpenRouter',
-      'PostgreSQL-based expense management',
-      'Interactive dashboard for receipt history, spending patterns, and expense summaries',
+      '7-agent AI orchestrator (extraction, insights, budget reallocation, PayPal workflows & audit)',
+      'Multimodal Gemma 4 integration via OpenRouter (98% field-level accuracy, 4–5s processing)',
+      'PostgreSQL-backed expense & budget management',
+      'JWT authentication & GitHub Actions CI/CD workflows',
+      'PayPal APIs integration for payment workflows',
+      'Interactive spending dashboard & financial insights',
     ],
     metrics: [
-      { value: '7-Agent', label: 'AI architecture' },
-      { value: 'Gemma 4', label: 'via OpenRouter' },
-      { value: 'PostgreSQL', label: 'expense database' },
-      { value: 'Full Stack', label: 'TypeScript & Express' },
-      { value: 'Vercel', label: 'live deployment' },
+      { value: '98%', label: 'field-level accuracy' },
+      { value: '7-Agent', label: 'AI orchestrator' },
+      { value: '4–5s', label: 'receipt processing' },
+      { value: 'JWT + CI', label: 'GitHub Actions' },
+      { value: 'Render', label: 'live deployment' },
     ],
-    liveDemo: 'https://receiptmind-two.vercel.app/',
-    // github: '', // Configure ReceiptMind GitHub repository URL here when available
+    liveDemo: 'https://receiptmind-eu57.onrender.com/',
+    github: 'https://github.com/Hardik-112006/RECEIPTMIND.git',
     palette: { from: '#061712', via: '#0f4434', to: '#050a08', accent: '#34d399' },
     motif: 'ai',
   },
@@ -153,11 +154,12 @@ export const projects: Project[] = [
     genre: 'Full Stack Web Application',
     logline:
       'A full-stack community reporting and task management platform designed to streamline hierarchical task allocation, submission, review, and performance tracking.',
-    stack: ['TypeScript', 'React.js', 'Tailwind CSS', 'Python', 'Django REST Framework', 'PostgreSQL'],
+    stack: ['Python', 'Django REST Framework', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS', 'pytest'],
     build: [
-      'Developed a full-stack task management platform using React, TypeScript, Tailwind CSS, and Django REST Framework to streamline hierarchical task allocation, submission, and review workflows.',
-      'Implemented Role-Based Access Control (RBAC) with dedicated dashboards for Officials, Core Team Leads, and Members.',
-      'Designed RESTful APIs and PostgreSQL database models for task deadlines, progress tracking, evidence submission, approval/correction workflows, activity history, and leaderboard-based scoring.',
+      'Designed REST APIs and PostgreSQL data models for task assignments, deadlines, progress tracking, evidence submissions, and approval workflows.',
+      'Implemented Role-Based Access Control (RBAC) for Officials, Core Team Leads, and Members, with role-specific dashboards and permission-based task management.',
+      'Developed a full-stack platform supporting hierarchical task allocation, submission, and review with status management, correction requests, activity history, and leaderboard-based scoring.',
+      'Tested the application backend with pytest.',
     ],
     features: [
       'Hierarchical task allocation',
@@ -167,14 +169,14 @@ export const projects: Project[] = [
       'Task deadlines and progress tracking',
       'Evidence submission and review',
       'Approval and correction workflows',
-      'Activity history & leaderboard-based scoring',
+      'Activity history, leaderboard scoring & pytest test suite',
     ],
     metrics: [
       { value: '3', label: 'RBAC dashboard roles' },
-      { value: '100+', label: 'community members' },
+      { value: '3,000+', label: 'community members' },
       { value: 'DRF', label: 'RESTful API backend' },
+      { value: 'pytest', label: 'automated test suite' },
       { value: 'PostgreSQL', label: 'relational database' },
-      { value: 'Live', label: 'leaderboard scoring' },
     ],
     github: 'https://github.com/Hardik-112006/TECHNEEKX-REPORTING-SYSTEM',
     palette: { from: '#0c1118', via: '#1b2636', to: '#07090d', accent: '#60a5fa' },
@@ -262,6 +264,14 @@ export const achievements: Achievement[] = [
     laurel: 'Tata Crucible',
   },
   {
+    id: 'dsa-leetcode',
+    title: '150+ DSA Problems',
+    org: 'LeetCode · Coding Platforms',
+    detail: 'Solved about 150 Data Structures & Algorithms problems across coding platforms.',
+    laurel: 'Problem Solving',
+    link: 'https://leetcode.com/u/hardik112006/',
+  },
+  {
     id: 'virtual-programs',
     title: '4 Programs Completed',
     org: 'Deloitte • AWS • TCS • J.P. Morgan',
@@ -278,7 +288,7 @@ export const certifications: Certification[] = [
   { issuer: 'TCS', name: 'Virtual Experience Program' },
   { issuer: 'J.P. Morgan', name: 'Virtual Experience Program' },
   { issuer: 'EWOC 2026', name: 'Open Source Contributor (10+ PRs)' },
-  { issuer: 'TechNeekX', name: 'Managing Director — 100+ Member Community' },
+  { issuer: 'TechNeekX', name: 'Managing Director — 3,000+ Member Community' },
 ];
 
 export type Skill = { name: string; mono: string; note?: string };
@@ -322,6 +332,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Django', mono: 'Dj' },
       { name: 'Django REST Framework', mono: 'Dr' },
       { name: 'RESTful APIs', mono: 'Ap' },
+      { name: 'JWT Authentication', mono: 'Jw' },
       { name: 'OAuth 2.0', mono: 'Oa' },
     ],
   },
@@ -336,23 +347,22 @@ export const skillCategories: SkillCategory[] = [
       { name: 'JSON', mono: 'Js' },
       { name: 'LLM API Integration', mono: 'Ai' },
       { name: 'Groq SDK', mono: 'Gq' },
+      { name: 'OpenRouter', mono: 'Or' },
     ],
   },
   {
     id: 'tools',
     title: 'Developer Tools',
-    subtitle: 'Version control, deployment & design',
+    subtitle: 'Version control, testing & deployment',
     skills: [
       { name: 'Git', mono: 'Gt' },
       { name: 'GitHub', mono: 'Gh' },
-      { name: 'Netlify', mono: 'Nl' },
+      { name: 'GitHub Actions', mono: 'Ga' },
+      { name: 'pytest', mono: 'Pt' },
+      { name: 'Vercel', mono: 'Vc' },
       { name: 'Render', mono: 'Rd' },
+      { name: 'Netlify', mono: 'Nl' },
       { name: 'VS Code', mono: 'Vs' },
-      { name: 'Google Colab', mono: 'Gc' },
-      { name: 'Figma', mono: 'Fg' },
-      { name: 'v0', mono: 'v0' },
-      { name: 'Antigravity', mono: 'Ag' },
-      { name: 'Stitch', mono: 'St' },
     ],
   },
   {
@@ -374,19 +384,26 @@ export const skillCategories: SkillCategory[] = [
  */
 export const skillEvidence: Record<string, string[]> = {
   Python: ['TechNeekX', 'DoctorQueue'],
-  TypeScript: ['TechNeekX'],
-  'React.js': ['TechNeekX'],
+  TypeScript: ['ReceiptMind', 'TechNeekX'],
+  'React.js': ['ReceiptMind', 'TechNeekX'],
   'Tailwind CSS': ['TechNeekX'],
+  'Node.js': ['ReceiptMind'],
+  'Express.js': ['ReceiptMind'],
   'Django REST Framework': ['TechNeekX', 'DoctorQueue'],
   Django: ['DoctorQueue'],
-  PostgreSQL: ['TechNeekX', 'DoctorQueue'],
+  PostgreSQL: ['ReceiptMind', 'TechNeekX', 'DoctorQueue'],
+  'JWT Authentication': ['ReceiptMind'],
+  'LLM API Integration': ['ReceiptMind (7-Agent Gemma 4)'],
+  OpenRouter: ['ReceiptMind'],
   'JavaScript (ES6+)': ['DoctorQueue'],
   HTML5: ['DoctorQueue'],
   CSS3: ['DoctorQueue'],
   'RESTful APIs': ['TechNeekX', 'DoctorQueue (15+ endpoints)'],
   Git: ['EWOC 2026 (10+ PRs)'],
-  GitHub: ['EWOC 2026', 'TechNeekX', 'DoctorQueue'],
-  Render: ['DoctorQueue Live Deployment'],
+  GitHub: ['EWOC 2026', 'ReceiptMind', 'TechNeekX', 'DoctorQueue'],
+  'GitHub Actions': ['ReceiptMind'],
+  pytest: ['TechNeekX'],
+  Render: ['ReceiptMind Live', 'DoctorQueue Live'],
 };
 
 export type Episode = {
@@ -504,10 +521,12 @@ export const seasons: Season[] = [
       {
         code: 'S04 E03',
         title: 'ReceiptMind',
-        description: 'AI-powered receipt scanning and expense tracking platform that automates financial data extraction and spending analysis using a 7-agent AI architecture.',
-        tags: ['TypeScript', 'React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Gemma 4 (OpenRouter)', 'Vercel'],
-        runtime: '',
+        description: '7-agent AI budget management platform with Gemma 4 extraction (98% accuracy), JWT auth, PayPal APIs, and PostgreSQL analytics.',
+        tags: ['TypeScript', 'React', 'Node.js', 'Express.js', 'PostgreSQL', 'Gemma 4', 'JWT', 'PayPal APIs'],
+        runtime: 'Full Stack',
         palette: jade,
+        liveDemo: 'https://receiptmind-eu57.onrender.com/',
+        github: 'https://github.com/Hardik-112006/RECEIPTMIND.git',
       },
     ],
   },
@@ -520,8 +539,8 @@ export const seasons: Season[] = [
       {
         code: 'S05 E01',
         title: 'Managing Director — TechNeekX',
-        description: 'Leading a 100+ member tech community and organizing 5+ hackathons & technical events engaging 500+ participants.',
-        tags: ['Leadership', '100+ Members', '500+ Participants'],
+        description: 'Leading a 3,000+ member tech community and organizing 5+ hackathons & technical events engaging 500+ participants.',
+        tags: ['Leadership', '3,000+ Members', '500+ Participants'],
         runtime: 'Apr 2026 – Present',
         palette: crimson,
       },
@@ -540,16 +559,16 @@ export const seasons: Season[] = [
 export type TopPick = { label: string; title: string; detail: string; palette: Palette };
 
 export const topPicks: TopPick[] = [
+  { label: 'AI Flagship', title: 'ReceiptMind', detail: '7-Agent AI • Gemma 4 • 98% Accuracy • Live on Render', palette: jade },
   { label: 'National Rank #1', title: 'Tech-Quest 2026', detail: '1st among 5,000+ participants • Top 0.02%', palette: crimson },
-  { label: 'Full Stack Original', title: 'TechNeekX', detail: 'RBAC • React • TypeScript • DRF • PostgreSQL', palette: amber },
+  { label: 'Full Stack Original', title: 'TechNeekX', detail: 'RBAC • React • TypeScript • DRF • pytest • PostgreSQL', palette: amber },
   { label: 'Live Production', title: 'DoctorQueue', detail: '15+ REST APIs • 4 Roles • Live on Render', palette: ocean },
-  { label: 'Open Source', title: 'EWOC 2026', detail: '10+ Pull Requests • Jan – Mar 2026', palette: jade },
-  { label: 'Leadership', title: 'Managing Director', detail: '100+ members • 5+ events • 500+ participants', palette: crimson },
-  { label: 'National Hackathon', title: 'CodeSlayer 2K26', detail: 'Top 50 Finalist • NIT Delhi', palette: violet },
-  { label: 'Leaderboard', title: 'Unstop Series', detail: '22nd Rank in Management & Tech Series', palette: amber },
+  { label: 'Open Source', title: 'EWOC 2026', detail: '10+ Merged PRs • Jan – Mar 2026', palette: jade },
+  { label: 'Leadership', title: 'Managing Director', detail: '3,000+ members • 5+ events • 500+ participants', palette: crimson },
+  { label: 'DSA & Algorithms', title: '150+ Problems', detail: 'Solved across LeetCode & coding platforms', palette: violet },
+  { label: 'National Hackathon', title: 'CodeSlayer 2K26', detail: 'Top 50 Finalist • NIT Delhi', palette: amber },
   { label: 'Competition', title: 'Shaastra 2026', detail: 'Reverse Coding X • IIT Madras', palette: ocean },
-  { label: 'Industry Programs', title: '4 Virtual Labs', detail: 'Deloitte • AWS • TCS • J.P. Morgan', palette: jade },
-  { label: 'Academics', title: 'B.Tech 8.02 CGPA', detail: 'Babu Banarasi Das University • 2024–2028', palette: violet },
+  { label: 'Academics', title: 'B.Tech CSE 8.02', detail: 'Babu Banarasi Das University • 2024–2028', palette: violet },
 ];
 
 /** Slides for the "▶ Play Intro" cinematic sequence. */
@@ -575,16 +594,16 @@ export const introSlides: IntroSlide[] = [
   },
   {
     kicker: 'Projects',
-    title: 'Two Flagship Builds',
+    title: 'Flagship Full-Stack Builds',
     lines: [
-      'TechNeekX — Hierarchical Task & Community Reporting (RBAC)',
-      'DoctorQueue — Real-time Appointment & Queue System (15+ APIs)',
+      'ReceiptMind — 7-Agent AI Budget Management (98% accuracy, Gemma 4, JWT)',
+      'TechNeekX — Hierarchical Task & Community Reporting (RBAC, DRF, pytest)',
     ],
   },
   {
     kicker: 'Leadership',
     title: 'TechNeekX Director',
-    lines: ['Managing Director · April 2026 – Present', '100+ member community · 5+ events · 500+ participants'],
+    lines: ['Managing Director · April 2026 – Present', '3,000+ member community · 5+ events · 500+ participants'],
   },
   {
     kicker: 'Recognition',
@@ -596,43 +615,95 @@ export const introSlides: IntroSlide[] = [
   },
 ];
 
-export type ProfileId = 'hardik' | 'recruiter' | 'developer' | 'creative';
+export type ProfileId = 'visitor' | 'recruiter' | 'developer' | 'client';
 export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
 
-export const viewerProfiles: {
+export type ViewerProfile = {
   id: ProfileId;
   name: string;
   blurb: string;
   color: string;
   order: SectionId[];
-}[] = [
+  projectOrder: string[];
+  defaultSeasonIndex: number;
+  heroBadge: string;
+  heroFocus: string;
+  heroPrimaryCta: 'projects' | 'resume' | 'contact';
+  projectsHeading: {
+    kicker: string;
+    title: string;
+    description: string;
+  };
+};
+
+export const viewerProfiles: ViewerProfile[] = [
   {
-    id: 'hardik',
-    name: 'Hardik',
-    blurb: 'The full series, in order',
+    id: 'visitor',
+    name: 'General Visitor',
+    blurb: 'Overview, highlights & flagship builds',
     color: '#e5132b',
-    order: ['about', 'originals', 'journey', 'skills', 'moments', 'picks', 'story'],
+    order: ['about', 'picks', 'originals', 'journey', 'moments', 'skills', 'story'],
+    projectOrder: ['receiptmind', 'doctorqueue', 'techneekx'],
+    defaultSeasonIndex: 4,
+    heroBadge: 'GENERAL OVERVIEW · HIGHLIGHTS & BUILDS',
+    heroFocus: 'Third-year B.Tech CSE builder crafting AI-powered platforms, full-stack web apps, and a 3,000+ developer community.',
+    heroPrimaryCta: 'projects',
+    projectsHeading: {
+      kicker: `${projects.length} Originals · 2026`,
+      title: 'FEATURED PROJECTS',
+      description: 'An engaging tour of flagship AI and full-stack productions — ReceiptMind, DoctorQueue, and TechNeekX. Open any project for full details.',
+    },
   },
   {
     id: 'recruiter',
     name: 'Recruiter',
-    blurb: 'Resume, achievements & skills first',
+    blurb: 'Resume, experience, skills & education first',
     color: '#4cc9ff',
-    order: ['story', 'moments', 'skills', 'originals', 'about', 'journey', 'picks'],
+    order: ['story', 'skills', 'moments', 'journey', 'originals', 'about', 'picks'],
+    projectOrder: ['receiptmind', 'techneekx', 'doctorqueue'],
+    defaultSeasonIndex: 2,
+    heroBadge: 'RECRUITER BRIEF · B.TECH CSE · 8.02 CGPA',
+    heroFocus: 'Software Engineer Intern candidate with 2+ production full-stack apps, EWOC 2026 open-source PRs, 150+ DSA problems solved, and 3,000+ community leadership.',
+    heroPrimaryCta: 'resume',
+    projectsHeading: {
+      kicker: 'Production Impact · Engineering Track',
+      title: 'FLAGSHIP PROJECTS',
+      description: 'Production-tested full-stack and AI systems built with TypeScript, React, Django REST Framework, Node.js, and PostgreSQL — ordered by engineering impact.',
+    },
   },
   {
     id: 'developer',
     name: 'Developer',
-    blurb: 'Projects, stack & GitHub first',
+    blurb: 'GitHub repos, architecture, stack & OSS first',
     color: '#46e3a8',
-    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
+    order: ['originals', 'skills', 'journey', 'about', 'moments', 'picks', 'story'],
+    projectOrder: ['techneekx', 'receiptmind', 'doctorqueue'],
+    defaultSeasonIndex: 2,
+    heroBadge: 'DEVELOPER MODE · ARCHITECTURE & SOURCE',
+    heroFocus: 'RESTful APIs, 7-agent LLM orchestration (Gemma 4), RBAC with DRF & pytest, JWT + GitHub Actions CI, and 10+ merged EWOC 2026 PRs.',
+    heroPrimaryCta: 'projects',
+    projectsHeading: {
+      kicker: 'Source & Architecture · GitHub',
+      title: 'ENGINEERING BUILDS',
+      description: 'Deep-dive into backend architecture, RBAC models, multi-agent orchestration, pytest suites, and open-source GitHub repositories.',
+    },
   },
   {
-    id: 'creative',
-    name: 'Leader',
-    blurb: 'Journey, community & highlights first',
+    id: 'client',
+    name: 'Client',
+    blurb: 'Live demos, solutions & outcomes first',
     color: '#ffb547',
-    order: ['journey', 'picks', 'originals', 'moments', 'about', 'skills', 'story'],
+    order: ['originals', 'about', 'picks', 'skills', 'moments', 'journey', 'story'],
+    projectOrder: ['doctorqueue', 'receiptmind', 'techneekx'],
+    defaultSeasonIndex: 3,
+    heroBadge: 'CLIENT VIEW · LIVE DEPLOYED SOLUTIONS',
+    heroFocus: 'End-to-end web platforms shipped to production — from 98%-accurate AI receipt & budget automation to real-time healthcare queue management.',
+    heroPrimaryCta: 'contact',
+    projectsHeading: {
+      kicker: 'Live Deployments · Real-World Outcomes',
+      title: 'DEPLOYED SOLUTIONS',
+      description: 'Production-ready web applications solving real operational problems — live on Render with AI automation, payments, and role-based dashboards.',
+    },
   },
 ];
 

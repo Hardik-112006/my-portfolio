@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { education, profile, projects, type ProfileId } from '../data/portfolio';
+import { education, profile, projects, viewerProfiles, type ProfileId } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -36,11 +36,13 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const chipY = useTransform(py, [-1, 1], [12, -12]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
+  const activeProfile = viewerProfiles.find((p) => p.id === profileId) ?? viewerProfiles[0];
+
   const meta = [
     education[0].period,
-    'B.Tech · BBDU',
+    'B.Tech CSE · BBDU',
     `${projects.length} Flagship Projects`,
-    'EWOC 2026',
+    '150+ DSA · EWOC 2026',
   ];
 
   const floating = [
@@ -127,6 +129,10 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
         <motion.p variants={item} className="mt-2 font-sans text-sm font-bold tracking-[0.42em] text-crimson-2 sm:text-base">
           {profile.seriesTag}
         </motion.p>
+        <motion.p variants={item} className="mt-2 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] font-bold tracking-[0.22em] text-bone/90">
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: activeProfile.color }} />
+          {activeProfile.heroBadge}
+        </motion.p>
 
         <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
           <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">B.TECH</span>
@@ -147,7 +153,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
         </motion.p>
 
         <motion.p variants={item} className="mt-4 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:text-base">
-          {profile.intro}
+          {activeProfile.heroFocus}
         </motion.p>
 
         <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
@@ -155,10 +161,19 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
             <button
               type="button"
               data-cursor="play"
-              onClick={() => scrollTo('#originals')}
+              onClick={() => {
+                if (activeProfile.heroPrimaryCta === 'resume') onResume();
+                else if (activeProfile.heroPrimaryCta === 'contact') scrollTo('#contact');
+                else scrollTo('#originals');
+              }}
               className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-7"
             >
-              <span className="text-lg">▶</span> Explore My Work
+              <span className="text-lg">▶</span>{' '}
+              {activeProfile.heroPrimaryCta === 'resume'
+                ? 'View Resume'
+                : activeProfile.heroPrimaryCta === 'contact'
+                  ? 'Discuss a Project'
+                  : 'Explore My Work'}
             </button>
           </Magnetic>
           <Magnetic>

@@ -1,21 +1,34 @@
-import { profile, projects, type Project } from '../data/portfolio';
+import { profile, projects, viewerProfiles, type ProfileId, type Project } from '../data/portfolio';
 import { RevealText } from './fx';
 import ProjectCard from './ProjectCard';
 
 /**
- * ORIGINALS — responsive multi-column showcase of featured full-stack projects.
+ * ORIGINALS — responsive multi-column showcase of featured full-stack projects,
+ * ordered and framed according to the active audience profile.
  */
-export default function Originals({ onOpen }: { onOpen: (p: Project) => void }) {
+export default function Originals({ onOpen, profileId }: { onOpen: (p: Project) => void; profileId: ProfileId }) {
+  const activeProfile = viewerProfiles.find((p) => p.id === profileId) ?? viewerProfiles[0];
+  const orderedProjects = [...projects].sort((a, b) => {
+    const ia = activeProfile.projectOrder.indexOf(a.id);
+    const ib = activeProfile.projectOrder.indexOf(b.id);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+
   return (
     <div className="gutter">
       <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
           <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">
-            <span className="h-px w-8 bg-crimson-2" /> {projects.length} Originals · {projects[0].year}
+            <span className="h-px w-8 bg-crimson-2" /> {activeProfile.projectsHeading.kicker}
           </p>
-          <RevealText as="h2" text="FEATURED PROJECTS" className="font-display text-[clamp(3.2rem,7vw,6.2rem)] leading-[0.85] text-bone" />
+          <RevealText
+            key={`proj-title-${profileId}`}
+            as="h2"
+            text={activeProfile.projectsHeading.title}
+            className="font-display text-[clamp(3.2rem,7vw,6.2rem)] leading-[0.85] text-bone"
+          />
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mist">
-            Three flagship full-stack productions — ReceiptMind, TechNeekX, and DoctorQueue — featuring multi-agent AI, RBAC, RESTful APIs, and PostgreSQL. Open any project for full details.
+            {activeProfile.projectsHeading.description}
           </p>
         </div>
 
@@ -32,7 +45,7 @@ export default function Originals({ onOpen }: { onOpen: (p: Project) => void }) 
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => (
+        {orderedProjects.map((p, i) => (
           <ProjectCard key={p.id} project={p} index={i} onOpen={() => onOpen(p)} />
         ))}
       </div>

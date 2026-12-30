@@ -1,14 +1,20 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { seasons } from '../data/portfolio';
+import { seasons, viewerProfiles, type ProfileId } from '../data/portfolio';
 import { EASE, SectionHeading } from './fx';
 import EpisodeCard from './EpisodeCard';
 import { RailButtons } from './Rail';
 
-export default function Seasons() {
-  const [active, setActive] = useState(seasons.length - 2);
-  const season = seasons[active];
+export default function Seasons({ profileId }: { profileId: ProfileId }) {
+  const activeProfile = viewerProfiles.find((p) => p.id === profileId) ?? viewerProfiles[0];
+  const [active, setActive] = useState(activeProfile.defaultSeasonIndex);
   const rail = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setActive(activeProfile.defaultSeasonIndex);
+  }, [activeProfile.defaultSeasonIndex]);
+
+  const season = seasons[active] ?? seasons[0];
 
   return (
     <>
