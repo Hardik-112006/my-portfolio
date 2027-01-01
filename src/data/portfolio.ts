@@ -16,6 +16,11 @@ export const RECEIPTMIND_LINKS = {
   github: 'https://github.com/Hardik-112006/RECEIPTMIND.git',
 } as const;
 
+export const BRIEFREADY_LINKS = {
+  liveDemo: 'https://briefready-one-iota.vercel.app/',
+  github: 'https://github.com/Hardik-112006/BREIFREADY.git',
+} as const;
+
 export const profile = {
   fullName: 'Hardik Talwar',
   displayName: 'Hardik Talwar',
@@ -28,11 +33,11 @@ export const profile = {
   aboutQuote: 'I build scalable applications, solve real-world problems, and turn ideas into working products.',
   tagline: ['Full Stack Developer', 'Python Full Stack', 'Open Source Contributor'],
   intro:
-    'Third-year B.Tech CSE student at Babu Banarasi Das University (CGPA: 8.02/10). I build and deploy full-stack applications using React, TypeScript, Django REST Framework, Node.js, Express.js, and PostgreSQL, covering REST API design, RBAC, and multimodal LLM integration.',
+    'Third-year B.Tech CSE student at Babu Banarasi Das University (CGPA: 8.02/10). I build and deploy full-stack applications using React, TypeScript, Django REST Framework, FastAPI, Node.js, Express.js, and PostgreSQL, covering REST API design, AI requirement analysis, and multimodal LLM integration.',
   summaryParagraphs: [
     'I am a third-year B.Tech Computer Science and Engineering student at Babu Banarasi Das University with a CGPA of 8.02/10.',
-    'I build and deploy full-stack web applications using React, Next.js, TypeScript, Node.js, Express.js, Django REST Framework, and PostgreSQL.',
-    'My recent builds include ReceiptMind (7-agent AI budget management with Gemma 4, JWT, and PayPal APIs) and TechNeekX (RBAC community reporting with DRF and pytest).',
+    'I build and deploy full-stack web applications using React, Next.js, TypeScript, Node.js, Express.js, Django REST Framework, FastAPI, and PostgreSQL.',
+    'My recent builds include BriefReady (AI-powered project brief & freelancer collaboration platform), ReceiptMind (7-agent AI budget management with Gemma 4, JWT, and PayPal APIs), and TechNeekX (RBAC community reporting with DRF and pytest).',
     'I am an open-source contributor through Elite Coders Winter of Code (EWOC 2026) with 10+ merged PRs, about 150 DSA problems solved, and strong foundations in OOP.',
     'As Managing Director of TechNeekX, I lead a 3,000+ member tech community behind 5+ hackathons and technical events.',
   ],
@@ -123,6 +128,41 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: 'briefready',
+    title: 'BriefReady – AI-Powered Project Brief & Freelancer Collaboration Platform',
+    shortTitle: 'BriefReady',
+    year: '2026',
+    genre: 'AI & Full Stack Web Application',
+    logline:
+      'AI-powered project requirement intelligence and collaboration platform that turns unstructured client requests into evidence-backed, approved project briefs using Google Gemini.',
+    stack: ['React.js', 'JavaScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'Google Gemini', 'React Flow', 'Pytest', 'Vercel'],
+    build: [
+      'Developed an AI-powered full-stack platform that transforms unstructured client project requests into structured, evidence-backed briefs classified into Confirmed, Unclear, and Missing requirements.',
+      'Implemented Google Gemini requirement analysis, adaptive 2-round clarification MCQs with conditional ask_if branching, and automated Unclear-to-Confirmed promotion backed by verbatim client evidence.',
+      'Built end-to-end client–freelancer collaboration workflows covering freelancer matching, brief versioning and approval locking, Build Plan phase tracking, and final website delivery.',
+      'Engineered the React 18 + Tailwind CSS frontend (with React Flow traceability graphs) and FastAPI + SQLAlchemy backend with PostgreSQL storage and Pytest/Vitest test coverage.',
+    ],
+    features: [
+      'Evidence-backed requirement classification (Confirmed, Unclear, Missing)',
+      'Google Gemini AI analysis with rule-based fallback',
+      'Adaptive 2-round clarification MCQs with conditional ask_if branching',
+      'Client–freelancer matching, brief versioning & approval locking',
+      'Interactive Build Plan tracking & website delivery workflow',
+      'React Flow requirement traceability graph & Pytest/Vitest suites',
+    ],
+    metrics: [
+      { value: '3-Stage', label: 'gated workflow' },
+      { value: 'Gemini', label: 'requirement AI' },
+      { value: '120+', label: 'adaptive MCQ bank' },
+      { value: 'FastAPI', label: 'PostgreSQL backend' },
+      { value: 'Vercel', label: 'live deployment' },
+    ],
+    liveDemo: BRIEFREADY_LINKS.liveDemo,
+    github: BRIEFREADY_LINKS.github,
+    palette: { from: '#16091f', via: '#3c185e', to: '#08060d', accent: '#c084fc' },
+    motif: 'shield',
+  },
   {
     id: 'receiptmind',
     title: 'ReceiptMind – AI-Powered Budget Management Platform',
@@ -395,26 +435,27 @@ export const skillCategories: SkillCategory[] = [
  * Factual cross-references shown when a skill card is hovered/tapped.
  */
 export const skillEvidence: Record<string, string[]> = {
-  Python: ['TechNeekX', 'QureFlow'],
+  Python: ['BriefReady', 'TechNeekX', 'QureFlow'],
   TypeScript: ['ReceiptMind', 'TechNeekX'],
-  'React.js': ['ReceiptMind', 'TechNeekX'],
-  'Tailwind CSS': ['TechNeekX'],
+  'React.js': ['BriefReady', 'ReceiptMind', 'TechNeekX'],
+  'Tailwind CSS': ['BriefReady', 'TechNeekX'],
   'Node.js': ['ReceiptMind'],
   'Express.js': ['ReceiptMind'],
   'Django REST Framework': ['TechNeekX', 'QureFlow'],
   Django: ['QureFlow'],
-  PostgreSQL: ['ReceiptMind', 'TechNeekX', 'QureFlow'],
-  'JWT Authentication': ['ReceiptMind'],
-  'LLM API Integration': ['ReceiptMind (7-Agent Gemma 4)'],
+  PostgreSQL: ['BriefReady', 'ReceiptMind', 'TechNeekX', 'QureFlow'],
+  'JWT Authentication': ['BriefReady', 'ReceiptMind'],
+  'LLM API Integration': ['BriefReady (Google Gemini)', 'ReceiptMind (7-Agent Gemma 4)'],
   OpenRouter: ['ReceiptMind'],
-  'JavaScript (ES6+)': ['QureFlow'],
+  'JavaScript (ES6+)': ['BriefReady', 'QureFlow'],
   HTML5: ['QureFlow'],
   CSS3: ['QureFlow'],
-  'RESTful APIs': ['TechNeekX', 'QureFlow (15+ endpoints)'],
+  'RESTful APIs': ['BriefReady', 'TechNeekX', 'QureFlow (15+ endpoints)'],
   Git: ['EWOC 2026 (10+ PRs)'],
-  GitHub: ['EWOC 2026', 'ReceiptMind', 'TechNeekX', 'QureFlow'],
-  'GitHub Actions': ['ReceiptMind'],
-  pytest: ['TechNeekX'],
+  GitHub: ['EWOC 2026', 'BriefReady', 'ReceiptMind', 'TechNeekX', 'QureFlow'],
+  'GitHub Actions': ['BriefReady', 'ReceiptMind'],
+  pytest: ['BriefReady', 'TechNeekX'],
+  Vercel: ['BriefReady Live'],
   Render: ['ReceiptMind Live', 'QureFlow Live'],
 };
 
@@ -541,6 +582,16 @@ export const seasons: Season[] = [
         liveDemo: RECEIPTMIND_LINKS.liveDemo,
         github: RECEIPTMIND_LINKS.github,
       },
+      {
+        code: 'S04 E04',
+        title: 'BriefReady',
+        description: 'AI project requirement intelligence & client–freelancer collaboration platform with Google Gemini analysis, adaptive MCQs, and brief locking.',
+        tags: ['React.js', 'Python', 'FastAPI', 'PostgreSQL', 'Google Gemini', 'Pytest', 'Vercel'],
+        runtime: 'Live Demo',
+        palette: violet,
+        liveDemo: BRIEFREADY_LINKS.liveDemo,
+        github: BRIEFREADY_LINKS.github,
+      },
     ],
   },
   {
@@ -572,6 +623,7 @@ export const seasons: Season[] = [
 export type TopPick = { label: string; title: string; detail: string; palette: Palette };
 
 export const topPicks: TopPick[] = [
+  { label: 'AI Platform', title: 'BriefReady', detail: 'Google Gemini • Adaptive MCQs • FastAPI • Live on Vercel', palette: violet },
   { label: 'AI Flagship', title: 'ReceiptMind', detail: '7-Agent AI • Gemma 4 • 98% Accuracy • Live on Render', palette: jade },
   { label: 'National Rank #1', title: 'Tech-Quest 2026', detail: '1st among 5,000+ participants • Top 0.02%', palette: crimson },
   { label: 'Full Stack Original', title: 'TechNeekX', detail: 'RBAC • React • TypeScript • DRF • pytest • PostgreSQL', palette: amber },
@@ -609,6 +661,7 @@ export const introSlides: IntroSlide[] = [
     kicker: 'Projects',
     title: 'Flagship Full-Stack Builds',
     lines: [
+      'BriefReady — AI Project Brief & Freelancer Collaboration (Gemini, FastAPI)',
       'ReceiptMind — 7-Agent AI Budget Management (98% accuracy, Gemma 4, JWT)',
       'TechNeekX — Hierarchical Task & Community Reporting (RBAC, DRF, pytest)',
     ],
@@ -656,15 +709,15 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: 'Overview, highlights & flagship builds',
     color: '#e5132b',
     order: ['about', 'originals', 'picks', 'skills', 'moments', 'journey', 'story'],
-    projectOrder: ['receiptmind', 'qureflow', 'techneekx'],
+    projectOrder: ['briefready', 'receiptmind', 'qureflow', 'techneekx'],
     defaultSeasonIndex: 4,
     heroBadge: 'GENERAL OVERVIEW · HIGHLIGHTS & BUILDS',
-    heroFocus: 'Third-year B.Tech CSE builder crafting AI-powered platforms, full-stack web apps, and a 3,000+ developer community.',
+    heroFocus: 'Third-year B.Tech CSE builder crafting AI-powered platforms like BriefReady and ReceiptMind, full-stack web apps, and a 3,000+ developer community.',
     heroPrimaryCta: 'projects',
     projectsHeading: {
       kicker: `${projects.length} Originals · 2026`,
       title: 'FEATURED PROJECTS',
-      description: 'An engaging tour of flagship AI and full-stack productions — ReceiptMind, QureFlow, and TechNeekX. Open any project for full details.',
+      description: 'An engaging tour of flagship AI and full-stack productions — BriefReady, ReceiptMind, QureFlow, and TechNeekX. Open any project for full details.',
     },
   },
   {
@@ -673,15 +726,15 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: 'Resume, experience, skills & education first',
     color: '#4cc9ff',
     order: ['story', 'journey', 'skills', 'moments', 'originals', 'about', 'picks'],
-    projectOrder: ['receiptmind', 'techneekx', 'qureflow'],
+    projectOrder: ['briefready', 'receiptmind', 'techneekx', 'qureflow'],
     defaultSeasonIndex: 2,
     heroBadge: 'RECRUITER BRIEF · B.TECH CSE · 8.02 CGPA',
-    heroFocus: 'Software Engineer Intern candidate with 2+ production full-stack apps, EWOC 2026 open-source PRs, 150+ DSA problems solved, and 3,000+ community leadership.',
+    heroFocus: 'Software Engineer Intern candidate shipping AI & full-stack apps (BriefReady, ReceiptMind, TechNeekX), EWOC 2026 open-source PRs, 150+ DSA problems solved, and 3,000+ community leadership.',
     heroPrimaryCta: 'resume',
     projectsHeading: {
       kicker: 'Production Impact · Engineering Track',
       title: 'FLAGSHIP PROJECTS',
-      description: 'Production-tested full-stack and AI systems built with TypeScript, React, Django REST Framework, Node.js, and PostgreSQL — ordered by engineering impact.',
+      description: 'Production-tested AI and full-stack systems built with React, TypeScript, FastAPI, Django REST Framework, Node.js, and PostgreSQL — ordered by engineering impact.',
     },
   },
   {
@@ -690,15 +743,15 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: 'GitHub repos, architecture, stack & OSS first',
     color: '#46e3a8',
     order: ['originals', 'skills', 'journey', 'about', 'moments', 'picks', 'story'],
-    projectOrder: ['receiptmind', 'techneekx', 'qureflow'],
+    projectOrder: ['receiptmind', 'briefready', 'techneekx', 'qureflow'],
     defaultSeasonIndex: 2,
     heroBadge: 'DEVELOPER MODE · ARCHITECTURE & SOURCE',
-    heroFocus: 'RESTful APIs, 7-agent LLM orchestration (Gemma 4), RBAC with DRF & pytest, JWT + GitHub Actions CI, and 10+ merged EWOC 2026 PRs.',
+    heroFocus: 'RESTful APIs, 7-agent LLM orchestration (Gemma 4), Google Gemini requirement analysis, RBAC with DRF & pytest, JWT + GitHub Actions CI, and 10+ merged EWOC 2026 PRs.',
     heroPrimaryCta: 'projects',
     projectsHeading: {
       kicker: 'Source & Architecture · GitHub',
       title: 'ENGINEERING BUILDS',
-      description: 'Deep-dive into ReceiptMind’s 7-agent orchestrator, RBAC models, REST APIs, pytest suites, and open-source GitHub repositories.',
+      description: 'Deep-dive into ReceiptMind’s 7-agent orchestrator, BriefReady’s FastAPI + Gemini requirement engine, RBAC models, pytest suites, and open-source GitHub repositories.',
     },
   },
   {
@@ -707,15 +760,15 @@ export const viewerProfiles: ViewerProfile[] = [
     blurb: 'Live demos, solutions & outcomes first',
     color: '#ffb547',
     order: ['originals', 'about', 'skills', 'picks', 'moments', 'journey', 'story'],
-    projectOrder: ['receiptmind', 'qureflow', 'techneekx'],
+    projectOrder: ['briefready', 'receiptmind', 'qureflow', 'techneekx'],
     defaultSeasonIndex: 3,
     heroBadge: 'CLIENT VIEW · LIVE DEPLOYED SOLUTIONS',
-    heroFocus: 'End-to-end web platforms shipped to production — from 98%-accurate AI receipt & budget automation to real-time healthcare queue management.',
+    heroFocus: 'End-to-end web platforms shipped to production — from AI client brief intelligence (BriefReady) and 98%-accurate receipt automation (ReceiptMind) to real-time healthcare queues.',
     heroPrimaryCta: 'contact',
     projectsHeading: {
       kicker: 'Live Deployments · Real-World Outcomes',
       title: 'DEPLOYED SOLUTIONS',
-      description: 'Production-ready web applications solving real operational problems — live on Render with AI automation, PayPal workflows, and role-based dashboards.',
+      description: 'Production-ready web applications solving real operational problems — live on Vercel and Render with AI requirement intelligence, PayPal workflows, and role-based dashboards.',
     },
   },
 ];

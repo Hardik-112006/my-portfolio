@@ -7,7 +7,7 @@ export default function About() {
     { k: 'Education', v: education[0].degree, s: `${education[0].school} · ${education[0].period} · ${education[0].score}` },
     { k: 'Secondary', v: education[1].degree, s: `${education[1].school} · ${education[1].period} · ${education[1].score}` },
     { k: 'Open Source', v: `${experience[0].role} · EWOC 2026`, s: `${experience[0].period} · 10+ Pull Requests` },
-    { k: 'Leadership', v: `${experience[1].role}, ${experience[1].company}`, s: `${experience[1].period} · 100+ members · 500+ participants` },
+    { k: 'Leadership', v: `${experience[1].role}, ${experience[1].company}`, s: `${experience[1].period} · 3,000+ members · 500+ participants` },
   ];
 
   return (

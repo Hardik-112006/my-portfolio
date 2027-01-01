@@ -44,7 +44,7 @@ export default function Originals({ onOpen, profileId }: { onOpen: (p: Project) 
         </a>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {orderedProjects.map((p, i) => (
           <ProjectCard key={p.id} project={p} index={i} onOpen={() => onOpen(p)} />
         ))}
